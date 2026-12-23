@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-174622-7465-ChenPrimeFactorPairIterationEscape",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3",
+      "source": {
+        "revision": "8887d55186344d3721ede49c1315175ec8a7a110",
+        "path": "README.md",
+        "sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
+        "authors": [
+          "Chen Honghao"
+        ],
+        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and nine. Second conjecture, existence of a divergent orbit.",
+        "prior_credit": "Chen Honghao proposed the second conjecture in A399797. The positive integer convention for the multiplier follows the Open Math Agents statement by thatoneguy006. Ciphore separated the two questions. YizhiJiao settled multiplier one and showed that an unbounded orbit suffices for divergence. Finding such an orbit remains open there."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nDo there exist a positive integer $k$ and an integer $n\\ge2$ such that $F_k^t(n)$ tends to positive infinity as $t$ tends to infinity? More explicitly, the same $k$ and $n$ must satisfy\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$",
+          "title": "Can an orbit of the prime and factor pair iteration tend to infinity?",
+          "value": "One fixed multiplier and one start must work for every bound. The conjecture gives no upper limit on either choice."
+        },
+        "zh": {
+          "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n是否存在正整数 $k$ 和整数 $n\\ge2$，使得无论给定多大的数，从某一步起，轨道上的每一项 $F_k^t(n)$ 都大于这个数？具体说，固定这两个数 $k,n$ 后，要求\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$",
+          "title": "素数与因数对迭代能否产生趋于正无穷的轨道？",
+          "value": "需要用同一个乘数和同一个起点越过所有界限。猜想没有限定这两个数的上限。"
+        }
+      }
+    }
+  }
 }
