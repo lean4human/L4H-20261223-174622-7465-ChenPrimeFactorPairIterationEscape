@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If n = p_m where p_m is the m-th prime",
+      "id": "primality",
+      "lean_fragment": "if n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k*p_m + 1",
+      "id": "prime",
+      "lean_fragment": "k * n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If n is composite, it is mapped to A063655(n)",
+      "id": "composite",
+      "lean_fragment": "else chenPairSum n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(n)",
+      "id": "pairs",
+      "lean_fragment": "(List.range' 1 n).foldl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(x) if x is composite",
+      "id": "minimum",
+      "lean_fragment": "if d ∣ n then min best (d + n / d) else best",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists some multiplier k",
+      "id": "multiplier",
+      "lean_fragment": "∃ k n : ℕ, 0 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a starting integer n >= 2",
+      "id": "start",
+      "lean_fragment": "2 ≤ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the orbit diverges",
+      "id": "threshold",
+      "lean_fragment": "∀ B : ℕ, ∃ T : ℕ, ∀ t : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the orbit diverges",
+      "id": "tail",
+      "lean_fragment": "T ≤ t → B < (chenStep k)^[t] n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8887d55186344d3721ede49c1315175ec8a7a110",
+  "reading": {
+    "en": {
+      "contribution": "One fixed multiplier and one start must work for every bound. The conjecture gives no upper limit on either choice.",
+      "credit": "Chen Honghao proposed the second conjecture in A399797. The positive integer convention for the multiplier follows the Open Math Agents statement by thatoneguy006. Ciphore separated the two questions. YizhiJiao settled multiplier one and showed that an unbounded orbit suffices for divergence. Finding such an orbit remains open there.",
+      "motivation": "Can repeated growth at primes overcome the drops at composite inputs forever?",
+      "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nDo there exist a positive integer $k$ and an integer $n\\ge2$ such that $F_k^t(n)$ tends to positive infinity as $t$ tends to infinity? More explicitly, the same $k$ and $n$ must satisfy\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$",
+      "title": "Can an orbit of the prime and factor pair iteration tend to infinity?"
+    },
+    "zh": {
+      "contribution": "需要用同一个乘数和同一个起点越过所有界限。猜想没有限定这两个数的上限。",
+      "credit": "Chen Honghao 在 A399797 中提出第二条猜想。乘数取正整数，沿用 Open Math Agents 中 thatoneguy006 的表述。Ciphore 分列两问，YizhiJiao 解决了乘数为一的情形，并说明无界轨道必趋于正无穷。该库仍未给出这样的轨道。",
+      "motivation": "素数带来的增长能否一直抵消合数带来的下降？",
+      "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n是否存在正整数 $k$ 和整数 $n\\ge2$，使得无论给定多大的数，从某一步起，轨道上的每一项 $F_k^t(n)$ 都大于这个数？具体说，固定这两个数 $k,n$ 后，要求\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$",
+      "title": "素数与因数对迭代能否产生趋于正无穷的轨道？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-174622-7465-ChenPrimeFactorPairIterationEscape",
+  "review_scope": {
+    "boundary_cases": "Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+    "correspondence": {
+      "conclusion": "For every natural bound all sufficiently late terms exceed it.",
+      "correspondence": "The list ranges from one through the input. The fold starts with the sum for the pair containing one and minimizes over every divisor paired with the exact quotient. These are precisely the integral rectangles of the given area. The primality test selects the other branch. Both branches preserve the domain. Function iteration keeps the multiplier fixed. Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+      "definitions": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+      "hypotheses": "A positive integer multiplier and a start of at least two are sought together. No assumption about the first conjecture is used.",
+      "reviewer": "site-review-rspOq_73DEGjcjgv7rruDAQGYmktoF2UZtaK4-wiax8",
+      "scope": "Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+      "source_statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nDo there exist a positive integer $k$ and an integer $n\\ge2$ such that $F_k^t(n)$ tends to positive infinity as $t$ tends to infinity? More explicitly, the same $k$ and $n$ must satisfy\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$"
+    },
+    "dependencies": "Natural numbers, primality, divisibility, finite lists of divisors, minima and function iteration.",
+    "domains": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+    "nonvacuity": "Four stays fixed for every positive multiplier. At multiplier one, five and six alternate. These are admissible inputs that fail the requested limit.",
+    "preparer": "site-publication-8887d55186344d3721ede49c1315175ec8a7a110",
+    "reviewer": "site-review-rspOq_73DEGjcjgv7rruDAQGYmktoF2UZtaK4-wiax8",
+    "source_sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
+    "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chen Honghao"
+    ],
+    "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and nine. Second conjecture, existence of a divergent orbit.",
+    "path": "README.md",
+    "prior_credit": "Chen Honghao proposed the second conjecture in A399797. The positive integer convention for the multiplier follows the Open Math Agents statement by thatoneguy006. Ciphore separated the two questions. YizhiJiao settled multiplier one and showed that an unbounded orbit suffices for divergence. Finding such an orbit remains open there.",
+    "revision": "8887d55186344d3721ede49c1315175ec8a7a110",
+    "sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf"
+  },
+  "source_digest": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
+  "sources": {
+    "README.md": {
+      "sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Logic.Function.Iterate\n\ndef chenPairSum (n : ℕ) : ℕ :=\n  (List.range' 1 n).foldl\n    (fun best d => if d ∣ n then min best (d + n / d) else best) (1 + n)\n\ndef chenStep (k n : ℕ) : ℕ :=\n  if n.Prime then k * n + 1 else chenPairSum n\n\ndef wishpool_target_prop : Prop :=\n  ∃ k n : ℕ, 0 < k ∧ 2 ≤ n ∧\n    ∀ B : ℕ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t → B < (chenStep k)^[t] n\n",
+    "state": "preparing",
+    "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3"
+  },
+  "target_id": "proposition"
+}

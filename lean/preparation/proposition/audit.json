@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two takes the prime branch, and four takes the composite branch.",
+      "clause": "primality",
+      "conclusion": "The guard partitions the source domain into its exact two cases.",
+      "definitions": "Nat.Prime is the ordinary primality predicate on the nonnegative integer type.",
+      "dependencies": "This test uses the standard Mathlib primality proposition in the frozen declaration.",
+      "hypotheses": "The source uses states at least two, so a state is prime or composite.",
+      "nonvacuity": "At the recorded start five the guard selects the prime branch.",
+      "quantifiers": "The same guard classifies the current natural value at every step.",
+      "scope_and_credit": "The two cases are the ones specified in the definition in A399797 lines five and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last prime steps in the listed cycle take five to eleven and seven to fifteen.",
+      "clause": "prime",
+      "conclusion": "The successor at a prime is exactly the value given by the stated prime rule.",
+      "definitions": "The expression multiplies the prime value by the fixed multiplier and adds one.",
+      "dependencies": "The prime branch depends on the fixed multiplier and the primality guard only.",
+      "hypotheses": "The positive multiplier is fixed by the orbit and is two in the displayed example.",
+      "nonvacuity": "The source explicitly displays the prime steps from five, eleven, twenty-three and forty-seven.",
+      "quantifiers": "For a fixed multiplier the clause applies to each prime state.",
+      "scope_and_credit": "A399797 line six supplies the multiplier rule and A072055 records the multiplier-two specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-state test gives four, and the last listed transition from six gives five.",
+      "clause": "composite",
+      "conclusion": "The output is the OEIS A063655 value of the current composite state.",
+      "definitions": "The composite branch uses the smallest sum of the members of a positive factor pair.",
+      "dependencies": "This branch uses the fixed definition of the minimum integral-rectangle semiperimeter.",
+      "hypotheses": "The current value is at least two and has failed the primality guard.",
+      "nonvacuity": "For the listed state twenty-four, the given pair four and six yields the stated image ten.",
+      "quantifiers": "At each composite state in the positive domain the same fixed semiperimeter rule is used.",
+      "scope_and_credit": "A399797 credits A063655 for this operation, whose entry is by Floor van Lamoen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial pair with one is included, and equal sides are permitted at the square four.",
+      "clause": "pairs",
+      "conclusion": "The frozen minimum ranges over the same eligible pairs as the source semiperimeter.",
+      "definitions": "An integral rectangle with current area has the two factor-pair entries as its sides.",
+      "dependencies": "The comparison uses the published fixed candidate definition and standard natural divisibility.",
+      "hypotheses": "The cited rule is interpreted on positive areas, in particular the composite states of this iteration.",
+      "nonvacuity": "The listed pairs for ninety-five and twenty-four have exactly the required products.",
+      "quantifiers": "Every eligible pair consists of two positive integers whose product is the current state.",
+      "scope_and_credit": "A063655 supplies the original semiperimeter convention, which the A399797 rule explicitly references.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The listed square four has equal sides two and gives least sum four.",
+      "clause": "minimum",
+      "conclusion": "The selected value agrees with the least semiperimeter specified in A063655.",
+      "definitions": "The initial candidate is the sum for sides one and the current area.",
+      "dependencies": "The conclusion is a functional comparison with the original stored definition, not an orbit convergence assumption.",
+      "hypotheses": "All candidate sides are positive, and the stored predicate enforces the prescribed area.",
+      "nonvacuity": "For the printed examples the competing listed pairs yield the same minima as the entry.",
+      "quantifiers": "For each eligible composite input, the stored reduction takes the least of its candidate sums.",
+      "scope_and_credit": "The semiperimeter operation is credited to Floor van Lamoen’s A063655 by the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The step from five is eleven for multiplier two and six for multiplier one.",
+      "clause": "multiplier",
+      "conclusion": "No transition may change the multiplier chosen for that orbit.",
+      "definitions": "Function iteration uses the unary map obtained by fixing the multiplier before taking any iterate.",
+      "dependencies": "The difference between the two conjectures lies in quantifier scope rather than a new branch definition.",
+      "hypotheses": "The multiplier is two in Conjecture One and an existential positive integer in Conjecture Two.",
+      "nonvacuity": "The source explicitly exhibits concrete multipliers one and two in the comments.",
+      "quantifiers": "One natural multiplier is fixed for the entire orbit described in the clause.",
+      "scope_and_credit": "The distinction between fixed two and a single chosen multiplier is present in A399797 lines six through nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A periodic orbit cannot satisfy the definition because it is bounded by its largest state.",
+      "clause": "start",
+      "conclusion": "There is one starting value at least two chosen jointly with the single positive multiplier. The definition has the full quantifier order of escape to infinity.",
+      "definitions": "Tending to positive infinity is expressed by every nonnegative threshold being exceeded eventually at every later time.",
+      "dependencies": "This is a direct comparison of the frozen divergence predicate and the cited threshold formulation.",
+      "hypotheses": "Both the positive multiplier and the start at least two are fixed before thresholds are chosen.",
+      "nonvacuity": "The threshold zero is included, and the eleven-state cycle serves as a concrete nonexample of escape.",
+      "quantifiers": "There is one starting value at least two chosen jointly with the single positive multiplier.",
+      "scope_and_credit": "The existential divergence conjecture is Chen Honghao’s second question in line nine of A399797.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A periodic orbit cannot satisfy the definition because it is bounded by its largest state.",
+      "clause": "threshold",
+      "conclusion": "For every natural threshold there is a natural time beyond which the whole orbit stays strictly above it. The definition has the full quantifier order of escape to infinity.",
+      "definitions": "Tending to positive infinity is expressed by every nonnegative threshold being exceeded eventually at every later time.",
+      "dependencies": "This is a direct comparison of the frozen divergence predicate and the cited threshold formulation.",
+      "hypotheses": "Both the positive multiplier and the start at least two are fixed before thresholds are chosen.",
+      "nonvacuity": "The threshold zero is included, and the eleven-state cycle serves as a concrete nonexample of escape.",
+      "quantifiers": "For every natural threshold there is a natural time beyond which the whole orbit stays strictly above it.",
+      "scope_and_credit": "The existential divergence conjecture is Chen Honghao’s second question in line nine of A399797.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A periodic orbit cannot satisfy the definition because it is bounded by its largest state.",
+      "clause": "tail",
+      "conclusion": "Every time at or beyond the threshold-dependent time is quantified, rather than just a subsequence of large values. The definition has the full quantifier order of escape to infinity.",
+      "definitions": "Tending to positive infinity is expressed by every nonnegative threshold being exceeded eventually at every later time.",
+      "dependencies": "This is a direct comparison of the frozen divergence predicate and the cited threshold formulation.",
+      "hypotheses": "Both the positive multiplier and the start at least two are fixed before thresholds are chosen.",
+      "nonvacuity": "The threshold zero is included, and the eleven-state cycle serves as a concrete nonexample of escape.",
+      "quantifiers": "Every time at or beyond the threshold-dependent time is quantified, rather than just a subsequence of large values.",
+      "scope_and_credit": "The existential divergence conjecture is Chen Honghao’s second question in line nine of A399797.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ccf35496b1b97a12cd3d4eb9cb4b958d0fe6e0f7869b22afe4e2b34194fbe56",
+  "repository": "lean4human/L4H-20261223-174622-7465-ChenPrimeFactorPairIterationEscape",
+  "reviewer_operation": "site-review-rspOq_73DEGjcjgv7rruDAQGYmktoF2UZtaK4-wiax8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second conjecture in line nine is preserved as selecting a single positive multiplier and a single starting value at least two. Every nonnegative threshold has a threshold-dependent time such that all later values strictly exceed it. Neither periodicity nor an unbounded subsequence is substituted for the frozen quantifier pattern.",
+  "source_digest": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
+  "target_id": "proposition"
+}
