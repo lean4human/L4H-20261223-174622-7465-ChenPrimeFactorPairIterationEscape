@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3",
-      "source": {
-        "revision": "8887d55186344d3721ede49c1315175ec8a7a110",
-        "path": "README.md",
-        "sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
-        "authors": [
-          "Chen Honghao"
-        ],
-        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and nine. Second conjecture, existence of a divergent orbit.",
-        "prior_credit": "Chen Honghao proposed the second conjecture in A399797. The positive integer convention for the multiplier follows the Open Math Agents statement by thatoneguy006. Ciphore separated the two questions. YizhiJiao settled multiplier one and showed that an unbounded orbit suffices for divergence. Finding such an orbit remains open there."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nDo there exist a positive integer $k$ and an integer $n\\ge2$ such that $F_k^t(n)$ tends to positive infinity as $t$ tends to infinity? More explicitly, the same $k$ and $n$ must satisfy\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$",
@@ -35,7 +23,43 @@
           "title": "素数与因数对迭代能否产生趋于正无穷的轨道？",
           "value": "需要用同一个乘数和同一个起点越过所有界限。猜想没有限定这两个数的上限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+        "correspondence": {
+          "conclusion": "For every natural bound all sufficiently late terms exceed it.",
+          "correspondence": "The list ranges from one through the input. The fold starts with the sum for the pair containing one and minimizes over every divisor paired with the exact quotient. These are precisely the integral rectangles of the given area. The primality test selects the other branch. Both branches preserve the domain. Function iteration keeps the multiplier fixed. Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+          "definitions": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+          "hypotheses": "A positive integer multiplier and a start of at least two are sought together. No assumption about the first conjecture is used.",
+          "reviewer": "site-review-rspOq_73DEGjcjgv7rruDAQGYmktoF2UZtaK4-wiax8",
+          "scope": "Positive integral multipliers preserve the domain. Starts may be composite. The threshold time may depend on the bound. The statement makes no assertion of monotonicity.",
+          "source_statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nDo there exist a positive integer $k$ and an integer $n\\ge2$ such that $F_k^t(n)$ tends to positive infinity as $t$ tends to infinity? More explicitly, the same $k$ and $n$ must satisfy\n$$\\forall B\\in\\mathbb Z_{\\ge0}\\ \\exists T\\in\\mathbb Z_{\\ge0}\\ \\forall t\\in\\mathbb Z_{\\ge0},\\quad t\\ge T\\implies F_k^t(n)>B.$$"
+        },
+        "dependencies": "Natural numbers, primality, divisibility, finite lists of divisors, minima and function iteration.",
+        "domains": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+        "evidence": {
+          "audit_sha256": "44fd3e5d6fb97350b1e5d56f9748e6475cacd6bca8a4b5b4c1f60802833826fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ccf35496b1b97a12cd3d4eb9cb4b958d0fe6e0f7869b22afe4e2b34194fbe56"
+        },
+        "nonvacuity": "Four stays fixed for every positive multiplier. At multiplier one, five and six alternate. These are admissible inputs that fail the requested limit.",
+        "preparer": "site-publication-8887d55186344d3721ede49c1315175ec8a7a110",
+        "reviewer": "site-review-rspOq_73DEGjcjgv7rruDAQGYmktoF2UZtaK4-wiax8",
+        "source_sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf",
+        "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3"
+      },
+      "source": {
+        "authors": [
+          "Chen Honghao"
+        ],
+        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and nine. Second conjecture, existence of a divergent orbit.",
+        "path": "README.md",
+        "prior_credit": "Chen Honghao proposed the second conjecture in A399797. The positive integer convention for the multiplier follows the Open Math Agents statement by thatoneguy006. Ciphore separated the two questions. YizhiJiao settled multiplier one and showed that an unbounded orbit suffices for divergence. Finding such an orbit remains open there.",
+        "revision": "8887d55186344d3721ede49c1315175ec8a7a110",
+        "sha256": "15b2e24dbe9eeccf5866b4e01c66fee435f2fbb95f7707e17baa9db9cb70d6bf"
+      },
+      "state": "ready",
+      "target_digest": "a1a152bb653d81b872d99ffee4c62ff0275ac6713ad95f317a880443ec827bb3"
     }
   }
 }
